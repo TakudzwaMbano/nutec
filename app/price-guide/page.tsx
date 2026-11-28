@@ -89,11 +89,11 @@ function PriceTable({ title, description, rows, buildType }: { title: string; de
           <tbody>
             {rows.map((row) => (
               <tr key={`${row.width}-${row.length}`}>
-                <td>{row.width}</td>
-                <td>{row.length}</td>
-                <td>{formatRand(row.flat)}</td>
-                <td>{formatRand(row.pitched)}</td>
-                <td>
+                <td data-label="Width">{row.width}</td>
+                <td data-label="Length">{row.length}</td>
+                <td data-label="Flat roof">{formatRand(row.flat)}</td>
+                <td data-label="Pitched roof">{formatRand(row.pitched)}</td>
+                <td data-label="Quote">
                   <a className="price-guide-quote" href={quoteLink(buildType, row)} target="_blank" rel="noreferrer">Get quote</a>
                 </td>
               </tr>

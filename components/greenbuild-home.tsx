@@ -159,9 +159,7 @@ function Hero() {
       <div className="hero-content">
         <p className="eyebrow eyebrow-light">NUTEC MASTERS / CAPE TOWN</p>
         <h1 className="hero-title" aria-label="Built with precision, made to last">
-          <TypingLine text="Built with precision," />
-          <br />
-          <TypingLine text="made to last" delay={'Built with precision,'.length * 0.045} />
+          <TypingLine text="Built with precision, made to last" />
           <motion.span
             className="hero-cursor"
             aria-hidden="true"
