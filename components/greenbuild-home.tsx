@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import Link from 'next/link'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Reveal, staggerItemVariants, StaggerGroup } from '@/components/motion-primitives'
@@ -21,8 +21,8 @@ const photos = {
   flooring: '/flooring/flooring cover.jpeg',
   paving: '/paving/WhatsApp Image 2026-11-23 at 8.45.41 PM.jpeg',
   project1: '/nutec/nutec cover pic.jpeg',
-  project2: '/flooring/flooring cover.jpeg',
-  project3: '/paving/WhatsApp Image 2026-11-23 at 8.45.41 PM.jpeg',
+  project2: '/nutec/overlap.jpeg',
+  project3: '/nutec/complete.jpeg',
 }
 const services = [
   ['01', 'NUTEC HOUSES', 'Premium Nutec board construction for durable, weather-resistant structures built to last.', photos.nutec, 'nutec-houses'],
@@ -134,19 +134,34 @@ function Header() {
 
 function TypingLine({ text, delay = 0 }: { text: string; delay?: number }) {
   const reduceMotion = useReducedMotion()
+  const words = text.split(' ')
+  let characterOffset = 0
+
   return (
     <>
-      {Array.from(text).map((character, index) => (
-        <motion.span
-          className="hero-title-char"
-          key={`${text}-${index}`}
-          initial={reduceMotion ? false : { opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: reduceMotion ? 0 : 0.18, delay: reduceMotion ? 0 : delay + index * 0.045, ease: 'easeOut' }}
-        >
-          {character === ' ' ? '\u00a0' : character}
-        </motion.span>
-      ))}
+      {words.map((word, wordIndex) => {
+        const wordOffset = characterOffset
+        characterOffset += word.length + 1
+
+        return (
+          <Fragment key={`${word}-${wordIndex}`}>
+            <span className="hero-title-word">
+              {Array.from(word).map((character, index) => (
+                <motion.span
+                  className="hero-title-char"
+                  key={`${word}-${index}`}
+                  initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: reduceMotion ? 0 : 0.18, delay: reduceMotion ? 0 : delay + (wordOffset + index) * 0.045, ease: 'easeOut' }}
+                >
+                  {character}
+                </motion.span>
+              ))}
+            </span>
+            {wordIndex < words.length - 1 ? ' ' : null}
+          </Fragment>
+        )
+      })}
     </>
   )
 }
@@ -226,7 +241,7 @@ function Services() {
               className="service-card"
               key={number}
               variants={staggerItemVariants}
-              whileHover={reduceMotion ? undefined : { y: -5, scale: 1.01, boxShadow: '0 16px 34px rgba(36,39,43,.12)' }}
+              whileHover={reduceMotion ? undefined : { boxShadow: '0 16px 34px rgba(36,39,43,.12)' }}
               whileTap={reduceMotion ? undefined : { scale: 0.99 }}
               transition={{ duration: 0.24, ease: 'easeOut' }}
             >
@@ -256,16 +271,16 @@ function Projects() {
         <div><p>A selection of our construction and property improvement work.</p><motion.a className="text-link text-link-light" href="#contact" whileHover={reduceMotion ? undefined : { x: 3 }} whileTap={reduceMotion ? undefined : { scale: 0.98 }}>VIEW ALL PROJECTS <span aria-hidden="true">→</span></motion.a></div>
       </Reveal>
       <StaggerGroup className="project-grid">
-        <motion.article className="project project-large" variants={staggerItemVariants} whileHover={reduceMotion ? undefined : { y: -4 }} transition={{ duration: 0.24, ease: 'easeOut' }}>
-          <img src={photos.project1} alt="Modern Nutec-style residence exterior" loading="lazy" />
+        <motion.article className="project project-large" variants={staggerItemVariants}>
+          <div className="project-image-wrap"><img src={photos.project1} alt="Modern Nutec-style residence exterior" loading="lazy" /></div>
           <div className="project-label"><span>01 / RESIDENTIAL</span><h3>Modern Nutec Residence</h3><p>Cape Town, Western Cape <i /> Nutec Houses</p></div>
         </motion.article>
-        <motion.article className="project" variants={staggerItemVariants} whileHover={reduceMotion ? undefined : { y: -4 }} transition={{ duration: 0.24, ease: 'easeOut' }}>
-          <img src={photos.project2} alt="Contemporary office interior" loading="lazy" />
+        <motion.article className="project" variants={staggerItemVariants}>
+          <div className="project-image-wrap"><img src={photos.project2} alt="Nutec overlapping board house exterior" loading="lazy" /></div>
           <div className="project-label"><span>02 / COMMERCIAL</span><h3>Office Overlap Nutech</h3><p>Western Cape <i /> Nutech Offices</p></div>
         </motion.article>
-        <motion.article className="project" variants={staggerItemVariants} whileHover={reduceMotion ? undefined : { y: -4 }} transition={{ duration: 0.24, ease: 'easeOut' }}>
-          <img src={photos.project3} alt="Renovated residential property" loading="lazy" />
+        <motion.article className="project" variants={staggerItemVariants}>
+          <div className="project-image-wrap"><img src={photos.project3} alt="Nutec house renovation project in progress" loading="lazy" /></div>
           <div className="project-label"><span>03 / RENOVATION</span><h3>Complete Home Renovation</h3><p>Cape Town, Western Cape <i /> Full Service</p></div>
         </motion.article>
       </StaggerGroup>
